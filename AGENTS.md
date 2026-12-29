@@ -1,9 +1,9 @@
-# emdash-randomizer
+# EmDash Randomizer
 
 ## Set up and run
 
-Use Node 24 and `npm ci`. Run `npm test`, `npm run build`, then `npm run validate`. The [fixture tests](test/randomizer.test.mjs) check that cached picks still respect publication status and taxonomy. Commands exit on completion. The plugin needs an EmDash site for a live route.
+With Node 24, run `npm ci` and `npm test`. The [cached catalog test](test/randomizer.test.mjs) expects a 302 redirect, then a 404 after the only post becomes a draft. Tests exit automatically. No site or credentials needed.
 
 ## Development
 
-Run the fixture and registry checks above after any route or manifest change. Preserve the plugin license.
+Run `npm test`, `npm run build` and `npm run validate` after plugin changes. Preserve publication and taxonomy checks on cached picks. Keep the MIT notice in [README](README.md). The registry bundle omits LICENSE.
