@@ -1,25 +1,18 @@
 # EmDash Randomizer
 
-Send visitors to a random published post. [Try it on my blog](https://blog.alexmiller.net/random).
-
-| Route | Picks a published entry from |
-| --- | --- |
-| `/random` | The default collection (initially `posts`) |
-| `/random/category/design` | The `design` category |
-| `/random/tag/webdev` | The `webdev` tag |
-| `/random/author/alex` | Entries credited to the `alex` byline |
-| `/random/reviews` | The `reviews` collection, if enabled |
+Send visitors to a random published post on your EmDash site. [Try it on my blog](https://blog.alexmiller.net/random).
 
 ## Try it with an agent
 
 ```text
 Read AGENTS.md in https://github.com/alexlmiller/emdash-randomizer first.
-Run the plugin tests and show how they prevent unpublished posts from appearing in random redirects. Do not publish or change a site.
+Run the local tests. Show me what happens when the only cached post becomes a draft.
+Leave my site unchanged.
 ```
 
 ## Set up `/random`
 
-Randomizer targets EmDash 1.4 and later. After installing it from the registry, open `/_emdash/api/admin/plugins` while signed in as an admin. Find the item with `registrySlug` set to `randomizer` and copy its `id`.
+Install Randomizer from the registry on EmDash 1.4 or later. As an admin, open `/_emdash/api/admin/plugins` and copy the `id` of the entry with `registrySlug` set to `randomizer`.
 
 Create `src/pages/random/[...scope].ts` in your Astro site. Replace `YOUR_PLUGIN_ID` with the ID you copied.
 
@@ -34,7 +27,15 @@ export const GET: APIRoute = ({ params, rewrite }) => {
 export const HEAD = GET;
 ```
 
-Deploy your site and visit `/random`. To enable more collections, add their slugs to **Eligible collections**. The first slug is the default.
+Visit `/random` on a site with published posts to check the redirect. In **Eligible collections**, list collection slugs separated by commas. The first supplies `/random` and its filters.
+
+| Route | Picks a published entry from |
+| --- | --- |
+| `/random` | The default collection (initially `posts`) |
+| `/random/category/design` | The `design` category |
+| `/random/tag/webdev` | The `webdev` tag |
+| `/random/author/alex` | Entries credited to the `alex` byline |
+| `/random/reviews` | The `reviews` collection, if enabled |
 
 <!-- The registry CLI bundles this README and omits LICENSE.
 The MIT License
