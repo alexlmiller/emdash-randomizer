@@ -6,4 +6,6 @@ With Node 24, run `npm ci` and `npm test`. The [cached catalog test](test/random
 
 ## Development
 
+See [product requirements](docs/PRD.md) and [design](docs/DESIGN.md).
+
 Run `npm test`, `npm run build` and `npm run validate` after plugin changes. Preserve publication and taxonomy checks on cached picks. Keep the MIT notice in [README](README.md). The registry bundle omits LICENSE.
