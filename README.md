@@ -10,6 +10,13 @@ Send visitors to a random published post. [Try it on my blog](https://blog.alexm
 | `/random/author/alex` | Entries credited to the `alex` byline |
 | `/random/reviews` | The `reviews` collection, if enabled |
 
+## Try it with an agent
+
+```text
+Read AGENTS.md in https://github.com/alexlmiller/emdash-randomizer first.
+Run the plugin tests and show how they prevent unpublished posts from appearing in random redirects. Do not publish or change a site.
+```
+
 ## Set up `/random`
 
 Randomizer targets EmDash 1.4 and later. After installing it from the registry, open `/_emdash/api/admin/plugins` while signed in as an admin. Find the item with `registrySlug` set to `randomizer` and copy its `id`.
